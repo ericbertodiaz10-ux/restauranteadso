@@ -397,6 +397,7 @@ header{
     color: #666;
     margin-bottom: 16px;
 }
+
 .preice{
     display: block;
     font-size: 25px;
@@ -486,7 +487,7 @@ footer{
 }
 /*RESPONSIVE*/
 /*Pantallas menores a 768px */
-@media(max-widht:768px){
+@media(max-width:768px){
     .nav-links{
         gap: 1rem;
         font-size: 0.9rem;
@@ -580,3 +581,57 @@ background-color: #000000;
     font-weight: bold;
     font-size: 20px;
 }
+
+.cart-link, .cart-container { 
+    position: relative; 
+    display: inline-block; 
+}
+
+.cart-link {
+    position: relative; /* Posicionamiento relativo para el contador */
+    display: inline-block;
+}
+
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background-color: white; /* Círculo blanco */
+    color: #39a900; /* Texto verde SENA */
+    font-size: 0.75rem;
+    font-weight: bold;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Forma circular */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toast {
+    visibility: hidden; /* Oculto por defecto */
+    min-width: 250px;
+    background-color: #39a900; /* Color verde SENA */
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    padding: 16px;
+    position: fixed; /* Se mantiene fijo en la pantalla */
+    z-index: 2000; /* Siempre encima */
+    top: 80px; /* Debajo del navbar */
+    right: 5%; /* Alineado a la derecha */
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    opacity: 0; /* Transparente */
+    transform: translateY(-20px); /* Posición inicial arriba */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1; /* Se hace visible */
+    transform: translateY(0); /* Se mueve a su posición normal */
+}
+
